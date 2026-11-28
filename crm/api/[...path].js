@@ -7,7 +7,8 @@
  *
  * Na Vercel:
  *   /api/*   -> esta função (API REST + webhooks sob /api/webhook/*)
- *   /        -> frontend estático (rewrite em vercel.json -> frontend/)
+ *   /        -> frontend estático servido diretamente da raiz do projeto
+ *              (index.html, css/, js/, assets/) pelo CDN, sem rewrites.
  */
 
 const { handleRequest } = require('../lib/handler');

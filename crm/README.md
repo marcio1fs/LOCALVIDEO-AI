@@ -275,7 +275,7 @@ autenticação é o mesmo da API do n8n).
 
 ## 🎨 Personalização
 
-- **Cores/tema**: edite as variáveis CSS no topo de `frontend/css/styles.css`.
+- **Cores/tema**: edite as variáveis CSS no topo de `css/styles.css`.
   Tema escuro já está implementado (botão em *Configurações*).
 - **SLA / pontuação**: em *Configurações → Metas de atendimento*.
 - **Atendentes**: edite a fila no nó **Code** dos fluxos n8n.
@@ -301,11 +301,10 @@ crm/
 │   └── import-n8n.mjs        # script para importar fluxos na n8n
 ├── n8n/
 │   └── workflows/            # fluxos n8n importáveis
-└── frontend/
-    ├── index.html
-    ├── css/styles.css
-    ├── assets/logo.svg
-    └── js/ (api.js, app.js)
+├── index.html                # frontend (raiz — servido pelo CDN na Vercel)
+├── css/styles.css
+├── js/ (api.js, app.js)
+└── assets/logo.svg
 ```
 
 ## 🛠️ Stack

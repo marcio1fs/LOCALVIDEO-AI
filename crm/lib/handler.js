@@ -14,7 +14,14 @@ const store = require('./store');
 const notify = require('./notify');
 const { seed } = require('./seed');
 
-const PUBLIC = path.join(__dirname, '..', 'frontend');
+// Arquivos estáticos do frontend. Na Vercel, os arquivos vivem na raiz do
+// projeto (index.html, css/, js/, assets/) e são servidos diretamente pelo
+// CDN; localmente, o servidor Node serve os mesmos arquivos a partir da raiz.
+const PUBLIC = path.join(__dirname, '..');
+
+// Diretórios que NUNCA devem ser servidos como estático (apenas segurança
+// no servidor local — na Vercel o CDN já só entrega os arquivos públicos).
+const BLOCKED = ['server', 'lib', 'api', 'n8n', 'scripts', 'node_modules', '.git'];
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -84,7 +91,12 @@ function serveBuf(res, buf, ext) {
 function serveStatic(req, res, url) {
   let pathname = decodeURIComponent((url || '/').split('?')[0]);
   if (pathname === '/') pathname = '/index.html';
-  const file = path.join(PUBLIC, path.normalize(pathname));
+  const rel = path.normalize(pathname).replace(/^[/\\]+/, '');
+  // Bloqueia acesso a diretórios internos do projeto (server/, lib/, api/, ...)
+  if (rel.split(/[/\\]/).some((seg) => BLOCKED.includes(seg))) {
+    return send(res, 403, { error: 'Forbidden' });
+  }
+  const file = path.join(PUBLIC, rel);
   if (!file.startsWith(PUBLIC)) return send(res, 403, { error: 'Forbidden' });
   fs.readFile(file, (err, buf) => {
     if (err) return send(res, 404, { error: 'Not found' });
